@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Shipping Policy — DGgear{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container" style="max-width:820px;">
+    <div class="section-label mb-2" style="color:var(--copper);font-size:0.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-family:'Rajdhani',sans-serif;">Legal</div>
+    <h1 class="fw-bold text-white mb-2">Shipping & Delivery Policy</h1>
+    <p class="text-secondary small mb-5">Last updated: 18 July 2026</p>
+
+    <div class="text-secondary">
+      <h6 class="text-white fw-bold mt-4">1. Delivery Coverage</h6>
+      <p>We currently ship across India via our courier partners. Delivery is not available for
+      addresses outside India.</p>
+
+      <h6 class="text-white fw-bold mt-4">2. Delivery Timelines</h6>
+      <p>Orders are typically processed within 1–2 business days and delivered within
+      <strong class="text-white">5–7 business days</strong> of dispatch, depending on your location.
+      Remote or rural pin codes may take slightly longer.</p>
+
+      <h6 class="text-white fw-bold mt-4">3. Shipping Charges</h6>
+      <p>We offer free delivery on all prepaid and COD orders across India, unless stated otherwise on
+      the product page at checkout.</p>
+
+      <h6 class="text-white fw-bold mt-4">4. Order Tracking</h6>
+      <p>Once your order ships, you can check its status anytime on our
+      <a href="{% url 'pages:track_order' %}">Track Order</a> page using your Order ID and email.</p>
+
+      <h6 class="text-white fw-bold mt-4">5. Delays</h6>
+      <p>While we aim to meet the timelines above, deliveries may occasionally be delayed due to
+      courier logistics, weather, or other circumstances beyond our control. We will keep you informed
+      of any significant delays.</p>
+
+      <h6 class="text-white fw-bold mt-4">6. Damaged in Transit</h6>
+      <p>If your order arrives damaged, please do not accept the package if possible, or contact us
+      within 48 hours of delivery at <a href="mailto:support@dggear.in">support@dggear.in</a> with photos
+      so we can arrange a replacement.</p>
+
+      <h6 class="text-white fw-bold mt-4">7. Contact Us</h6>
+      <p>For shipping questions, reach us at <a href="mailto:support@dggear.in">support@dggear.in</a>
+      or +91 89997 69290.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

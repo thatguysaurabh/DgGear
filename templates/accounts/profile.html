@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}My Profile — DGgear{% endblock %}
+
+{% block extra_css %}
+.profile-card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 16px; padding: 28px; }
+.order-row { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 12px; padding: 18px 22px; transition: border-color .2s; }
+.order-row:hover { border-color: var(--primary); }
+.status-badge { padding: 4px 12px; border-radius: 50px; font-size: 0.78rem; font-weight: 600; }
+.status-pending { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.status-confirmed { background: rgba(59,130,246,0.15); color: #3b82f6; }
+.status-shipped { background: rgba(139,92,246,0.15); color: #8b5cf6; }
+.status-delivered { background: rgba(16,185,129,0.15); color: #10b981; }
+.status-cancelled { background: rgba(239,68,68,0.15); color: #ef4444; }
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- Profile Info -->
+    <div class="col-lg-3">
+      <div class="profile-card text-center">
+        <div style="width:80px;height:80px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;margin:0 auto 16px;">
+          {{ request.user.username|first|upper }}
+        </div>
+        <h5 class="text-white fw-bold">{{ request.user.username }}</h5>
+        <p class="text-secondary small">{{ request.user.email|default:"No email set" }}</p>
+        <hr class="border-secondary">
+        <div class="d-grid gap-2">
+          <a href="{% url 'store:shop' %}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-bag me-1"></i>Shop Now
+          </a>
+          <a href="{% url 'accounts:logout' %}" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-box-arrow-right me-1"></i>Logout
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders -->
+    <div class="col-lg-9">
+      <h4 class="text-white fw-bold mb-4"><i class="bi bi-bag-check me-2 text-primary"></i>My Orders</h4>
+
+      {% if orders %}
+        {% for order in orders %}
+        <div class="order-row mb-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+            <div>
+              <div class="text-white fw-semibold">Order #{{ order.id }}</div>
+              <div class="text-secondary small mt-1">{{ order.created_at|date:"d M Y, h:i A" }}</div>
+              <div class="text-secondary small">{{ order.city }}, {{ order.state }}</div>
+            </div>
+            <div class="text-end">
+              <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
+              <div class="text-primary fw-bold mt-2">₹{{ order.total }}</div>
+            </div>
+          </div>
+          <!-- Items -->
+          <div class="mt-3 pt-3 border-top border-secondary">
+            {% for item in order.items.all %}
+            <div class="d-flex justify-content-between text-secondary small">
+              <span>{{ item.product_name }} × {{ item.quantity }}</span>
+              <span>₹{{ item.subtotal }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+
+      {% else %}
+        <div class="text-center py-5" style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:16px;">
+          <i class="bi bi-bag-x text-secondary" style="font-size:3rem;"></i>
+          <h6 class="text-white mt-3">No orders yet</h6>
+          <p class="text-secondary small">Start shopping to see your orders here.</p>
+          <a href="{% url 'store:shop' %}" class="btn btn-primary btn-sm mt-1">Browse Products</a>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

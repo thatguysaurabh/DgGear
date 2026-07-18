@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Login — DGgear{% endblock %}
+
+{% block extra_css %}
+.auth-card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 20px; padding: 40px; max-width: 440px; margin: 0 auto; }
+.form-control { background: var(--dark-3); border: 1px solid #475569; color: #fff; border-radius: 10px; padding: 12px 16px; }
+.form-control:focus { background: var(--dark-3); border-color: var(--primary); color: #fff; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+.form-label { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.errorlist { list-style: none; padding: 0; color: #f87171; font-size: 0.85rem; margin-top: 4px; }
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="auth-card">
+    <div class="text-center mb-4">
+      <i class="bi bi-person-circle text-primary" style="font-size:3rem;"></i>
+      <h3 class="fw-bold text-white mt-2">Welcome Back</h3>
+      <p class="text-secondary small">Login to your DGgear account</p>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" placeholder="Your username" autofocus required>
+        {% if form.username.errors %}<ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Your password" required>
+        {% if form.password.errors %}<ul class="errorlist">{% for e in form.password.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <button type="submit" class="btn btn-primary w-100 btn-lg">Login</button>
+    </form>
+
+    <p class="text-center mt-3 mb-0">
+      <a href="{% url 'accounts:password_reset' %}" class="text-secondary small">Forgot password?</a>
+    </p>
+    <hr class="border-secondary my-3">
+    <p class="text-center text-secondary small mb-0">
+      Don't have an account? <a href="{% url 'accounts:register' %}" class="text-primary fw-semibold">Register here</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

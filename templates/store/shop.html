@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Shop — DGgear{% endblock %}
+
+{% block extra_css %}
+.product-card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 16px; overflow: hidden; transition: all .3s; }
+.product-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(59,130,246,0.15); }
+.product-img-placeholder { width: 100%; height: 200px; background: linear-gradient(135deg, #1e293b, #334155); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: var(--primary); }
+.product-card img { width: 100%; height: 200px; object-fit: cover; }
+.badge-discount { background: #ef4444; color: #fff; font-size: 0.75rem; padding: 3px 10px; border-radius: 50px; }
+.badge-price { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+.price-original { text-decoration: line-through; color: var(--muted); font-size: 0.9rem; }
+.filter-btn { background: var(--dark-2); border: 1px solid var(--dark-3); color: var(--muted); border-radius: 50px; padding: 6px 18px; font-size: 0.85rem; transition: all .2s; }
+.filter-btn:hover, .filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="mb-5">
+    <h2 class="fw-bold text-white">All Products</h2>
+    <p class="text-secondary">Smart GPS trackers for every vehicle.</p>
+  </div>
+
+  <!-- Category filters -->
+  {% if categories %}
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{% url 'store:shop' %}" class="filter-btn {% if not selected_category %}active{% endif %}">All</a>
+    {% for cat in categories %}
+    <a href="?category={{ cat.slug }}" class="filter-btn {% if selected_category.slug == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="row g-4">
+    {% for product in products %}
+    <div class="col-sm-6 col-lg-4">
+      <div class="product-card h-100">
+        <a href="{% url 'store:product_detail' product.slug %}">
+          {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+          <div class="product-img-placeholder"><i class="bi bi-broadcast"></i></div>
+          {% endif %}
+        </a>
+        <div class="p-4">
+          {% if product.discount_percent %}
+          <span class="badge-discount mb-2 d-inline-block">{{ product.discount_percent }}% OFF</span>
+          {% endif %}
+          <h6 class="text-white fw-bold mb-1">
+            <a href="{% url 'store:product_detail' product.slug %}" class="text-white">{{ product.name }}</a>
+          </h6>
+          <p class="text-secondary small mb-3">{{ product.short_description }}</p>
+          {% if product.stock > 0 %}
+          <span class="text-success small"><i class="bi bi-check-circle me-1"></i>In Stock</span>
+          {% else %}
+          <span class="text-danger small"><i class="bi bi-x-circle me-1"></i>Out of Stock</span>
+          {% endif %}
+          <div class="d-flex align-items-center justify-content-between mt-2">
+            <div>
+              <span class="badge-price">₹{{ product.price }}</span>
+              {% if product.original_price %}<span class="price-original ms-2">₹{{ product.original_price }}</span>{% endif %}
+            </div>
+            {% if product.stock > 0 %}
+            <a href="{% url 'cart:add_to_cart' product.id %}" class="btn btn-primary btn-sm">
+              <i class="bi bi-cart-plus"></i>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+      <i class="bi bi-box-seam text-secondary" style="font-size:3rem;"></i>
+      <p class="text-secondary mt-3">No products found. Add products from the <a href="/admin/">admin panel</a>.</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

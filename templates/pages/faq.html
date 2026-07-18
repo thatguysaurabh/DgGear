@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}FAQ — DGgear{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container" style="max-width:820px;">
+    <div class="section-label mb-2" style="color:var(--copper);font-size:0.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-family:'Rajdhani',sans-serif;">Help</div>
+    <h1 class="fw-bold text-white mb-4">Frequently Asked Questions</h1>
+
+    <div class="accordion" id="faqAccordion">
+
+      <div class="accordion-item" style="background:var(--dark-2);border:1px solid var(--dark-3);">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" style="background:var(--dark-2);color:#fff;" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+            How do I track my vehicle after buying a DGgear tracker?
+          </button>
+        </h2>
+        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">Once your tracker is installed and linked to a SIM, download the DGgear app, log in with your account, and add your device using the ID provided in the box. You'll see live location instantly.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item mt-3" style="background:var(--dark-2);border:1px solid var(--dark-3);">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" style="background:var(--dark-2);color:#fff;" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+            What payment methods do you accept?
+          </button>
+        </h2>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">We accept online payments (cards, UPI, net banking, wallets) via Razorpay, as well as Cash on Delivery (COD) on eligible orders.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item mt-3" style="background:var(--dark-2);border:1px solid var(--dark-3);">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" style="background:var(--dark-2);color:#fff;" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+            How long does delivery take?
+          </button>
+        </h2>
+        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">Orders are usually delivered within 5–7 business days across India. See our <a href="{% url 'pages:shipping_policy' %}">Shipping Policy</a> for details.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item mt-3" style="background:var(--dark-2);border:1px solid var(--dark-3);">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" style="background:var(--dark-2);color:#fff;" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+            Can I return my GPS tracker if I change my mind?
+          </button>
+        </h2>
+        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">Yes, unused products in original packaging can be returned within 7 days of delivery. See our <a href="{% url 'pages:refund_policy' %}">Refund & Cancellation Policy</a>.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item mt-3" style="background:var(--dark-2);border:1px solid var(--dark-3);">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" style="background:var(--dark-2);color:#fff;" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+            Is professional installation included?
+          </button>
+        </h2>
+        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">Yes, installation support is included with your purchase. Our team will guide you through setup, or connect you with a nearby installation partner.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item mt-3" style="background:var(--dark-2);border:1px solid var(--dark-3);">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" style="background:var(--dark-2);color:#fff;" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+            How do I check the status of my order?
+          </button>
+        </h2>
+        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">Visit our <a href="{% url 'pages:track_order' %}">Track Order</a> page and enter your Order ID and the email used at checkout.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="text-secondary mt-4">Still have a question? Reach us at
+      <a href="mailto:support@dggear.in">support@dggear.in</a> or +91 89997 69290.</p>
+  </div>
+</section>
+{% endblock %}

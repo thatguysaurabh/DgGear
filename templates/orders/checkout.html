@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% block title %}Checkout — DGgear{% endblock %}
+
+{% block extra_css %}
+.form-control, .form-select { background: var(--dark-2); border: 1px solid var(--dark-3); color: #fff; border-radius: 10px; padding: 12px 16px; }
+.form-control:focus, .form-select:focus { background: var(--dark-2); border-color: var(--primary); color: #fff; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+.form-label { color: var(--muted); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; }
+.form-select option { background: var(--dark-2); }
+.summary-card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 16px; }
+.summary-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--dark-3); }
+.summary-item:last-child { border-bottom: none; }
+.section-card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 16px; padding: 28px; }
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="fw-bold text-white mb-4"><i class="bi bi-bag-check me-2 text-primary"></i>Checkout</h2>
+
+  <form method="post" action="{% url 'orders:place_order' %}" id="checkout-form">
+    {% csrf_token %}
+    <!-- Hidden Razorpay fields -->
+    <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+    <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+    <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+
+    <div class="row g-4">
+      <!-- Delivery Details -->
+      <div class="col-lg-7">
+        <div class="section-card mb-4">
+          <h5 class="text-white fw-bold mb-4"><i class="bi bi-person me-2 text-primary"></i>Personal Details</h5>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Full Name *</label>
+              <input type="text" name="name" class="form-control" placeholder="Your full name" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email *</label>
+              <input type="email" name="email" class="form-control" placeholder="email@example.com" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone *</label>
+              <input type="tel" name="phone" class="form-control" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h5 class="text-white fw-bold mb-4"><i class="bi bi-geo-alt me-2 text-primary"></i>Delivery Address</h5>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Address *</label>
+              <textarea name="address" class="form-control" rows="2" placeholder="House no., Street, Area" required></textarea>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">City *</label>
+              <input type="text" name="city" class="form-control" placeholder="City" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">State *</label>
+              <select name="state" class="form-select" required>
+                <option value="">Select State</option>
+                <option>Andhra Pradesh</option><option>Assam</option><option>Bihar</option>
+                <option>Delhi</option><option>Goa</option><option>Gujarat</option>
+                <option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option>
+                <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+                <option>Maharashtra</option><option>Odisha</option><option>Punjab</option>
+                <option>Rajasthan</option><option>Tamil Nadu</option><option>Telangana</option>
+                <option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Pincode *</label>
+              <input type="text" name="pincode" class="form-control" placeholder="6-digit PIN" maxlength="6" required>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="col-lg-5">
+        <div class="summary-card p-4">
+          <h5 class="text-white fw-bold mb-4">Order Summary</h5>
+          {% for item in items %}
+          <div class="summary-item">
+            <span class="text-secondary">{{ item.name }} × {{ item.quantity }}</span>
+            <span class="text-white">₹{{ item.subtotal }}</span>
+          </div>
+          {% endfor %}
+          <div class="summary-item">
+            <span class="text-secondary">Shipping</span>
+            <span class="text-success">FREE</span>
+          </div>
+          <div class="d-flex justify-content-between text-white fw-bold fs-5 mt-3 mb-4">
+            <span>Total</span><span class="text-primary">₹{{ total }}</span>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="mb-4">
+            <h6 class="text-white fw-bold mb-3">Payment Method</h6>
+            <div class="d-flex flex-column gap-2">
+              {% if razorpay_key %}
+              <label class="p-3 rounded-3 cursor-pointer" style="border:2px solid var(--primary);background:rgba(59,130,246,0.07);cursor:pointer;">
+                <input type="radio" name="payment_method" value="online" id="pay_online" checked class="me-2">
+                <i class="bi bi-credit-card text-primary me-1"></i>
+                <span class="text-white fw-semibold">Pay Online</span>
+                <div class="text-secondary small ms-4 mt-1">UPI · Cards · Net Banking · Wallets · EMI</div>
+              </label>
+              {% endif %}
+              <label class="p-3 rounded-3" style="border:1px solid var(--dark-3);background:var(--dark-3);cursor:pointer;" id="cod-label">
+                <input type="radio" name="payment_method" value="cod" id="pay_cod" {% if not razorpay_key %}checked{% endif %} class="me-2">
+                <i class="bi bi-cash-coin text-success me-1"></i>
+                <span class="text-white fw-semibold">Cash on Delivery</span>
+                <div class="text-secondary small ms-4 mt-1">Pay when your order arrives at your door</div>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" id="place-order-btn" class="btn btn-primary w-100 btn-lg">
+            <i class="bi bi-bag-check me-2"></i>Place Order
+          </button>
+
+          <div class="text-center mt-3">
+            <small class="text-secondary"><i class="bi bi-lock-fill me-1"></i>100% Secure Checkout</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script {% if razorpay_key %}src="https://checkout.razorpay.com/v1/checkout.js"{% endif %}></script>
+<script>
+// Highlight selected payment method
+document.querySelectorAll('input[name=payment_method]').forEach(function(radio) {
+  radio.addEventListener('change', function() {
+    document.querySelectorAll('input[name=payment_method]').forEach(function(r) {
+      r.closest('label').style.borderColor = r.checked ? 'var(--primary)' : 'var(--dark-3)';
+      r.closest('label').style.background = r.checked ? 'rgba(59,130,246,0.07)' : 'var(--dark-3)';
+    });
+  });
+});
+
+document.getElementById('place-order-btn').addEventListener('click', function() {
+  var form = document.getElementById('checkout-form');
+  var name = form.querySelector('[name=name]').value.trim();
+  var email = form.querySelector('[name=email]').value.trim();
+  var phone = form.querySelector('[name=phone]').value.trim();
+  var address = form.querySelector('[name=address]').value.trim();
+  var city = form.querySelector('[name=city]').value.trim();
+  var pincode = form.querySelector('[name=pincode]').value.trim();
+
+  if (!name || !email || !phone || !address || !city || !pincode) {
+    alert('Please fill in all required fields.'); return;
+  }
+
+  var paymentMethod = document.querySelector('input[name=payment_method]:checked');
+  var method = paymentMethod ? paymentMethod.value : 'cod';
+
+  if (method === 'online' && typeof Razorpay !== 'undefined') {
+    // Step 1: create Razorpay order server-side
+    fetch("{% url 'orders:create_razorpay_order' %}", {
+      method: 'POST',
+      headers: {'X-CSRFToken': form.querySelector('[name=csrfmiddlewaretoken]').value},
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.error) { alert(data.error); return; }
+      // Step 2: open Razorpay with server-issued order_id
+      var options = {
+        key: '{{ razorpay_key }}',
+        amount: data.amount,
+        currency: 'INR',
+        order_id: data.razorpay_order_id,
+        name: 'DGgear',
+        description: 'GPS Tracker Purchase',
+        handler: function(response) {
+          document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+          document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
+          document.getElementById('razorpay_signature').value = response.razorpay_signature;
+          form.submit();
+        },
+        prefill: { name: name, email: email, contact: phone },
+        theme: { color: '#d4722a' }
+      };
+      new Razorpay(options).open();
+    })
+    .catch(() => alert('Something went wrong. Please try again.'));
+  } else {
+    form.submit();
+  }
+});
+</script>
+{% endblock %}
