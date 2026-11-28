@@ -1,5 +1,22 @@
+from django.conf import settings
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from store.models import Product
+
+
+class PromoCode(models.Model):
+    code = models.CharField(max_length=30, unique=True)
+    discount_percent = models.PositiveIntegerField(validators=[MinValueValidator(1), MaxValueValidator(100)])
+    is_active = models.BooleanField(default=True)
+    once_per_customer = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def save(self, *args, **kwargs):
+        self.code = self.code.strip().upper()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f'{self.code} ({self.discount_percent}% off)'
 
 
 class Order(models.Model):
@@ -11,6 +28,7 @@ class Order(models.Model):
         ('cancelled', 'Cancelled'),
     ]
 
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='orders')
     name = models.CharField(max_length=200)
     email = models.EmailField()
     phone = models.CharField(max_length=15)
@@ -18,6 +36,8 @@ class Order(models.Model):
     city = models.CharField(max_length=100)
     state = models.CharField(max_length=100)
     pincode = models.CharField(max_length=10)
+    promo_code = models.CharField(max_length=30, blank=True)
+    discount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     total = models.DecimalField(max_digits=10, decimal_places=2)
     PAYMENT_CHOICES = [('online', 'Online'), ('cod', 'Cash on Delivery')]
     razorpay_order_id = models.CharField(max_length=100, blank=True)

@@ -2,8 +2,8 @@
 {% block title %}DGgear — Track. Protect. Recover.{% endblock %}
 
 {% block extra_css %}
-.hero { min-height: 90vh; background: linear-gradient(135deg, #0e0e0e 0%, #1a1a1a 50%, #0e0e0e 100%);
-  display: flex; align-items: center; position: relative; overflow: hidden; }
+.hero { min-height: 90vh; background: linear-gradient(135deg, #ffffff 0%, #faf6f2 50%, #ffffff 100%);
+  display: flex; align-items: center; position: relative; overflow: hidden; padding: 3rem 0; }
 .hero::before { content: ''; position: absolute; inset: 0;
   background: radial-gradient(ellipse at 70% 50%, rgba(184,115,51,0.12) 0%, transparent 60%); }
 .hero-badge { background: rgba(212,114,42,0.15); border: 1px solid rgba(212,114,42,0.35);
@@ -20,13 +20,13 @@
 .product-card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 16px;
   overflow: hidden; transition: all .3s; }
 .product-card:hover { border-color: var(--copper); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(184,115,51,0.2); }
-.product-card img { width: 100%; height: 260px; object-fit: contain; background: var(--dark-2); padding: 12px; }
-.product-img-placeholder { width: 100%; height: 220px; background: linear-gradient(135deg, #1e293b, #334155);
+.product-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.product-img-placeholder { width: 100%; aspect-ratio: 4 / 3; background: linear-gradient(135deg, #f3ece5, #e6dcd2);
   display: flex; align-items: center; justify-content: center; font-size: 4rem; color: var(--primary); }
 .badge-discount { background: #ef4444; color: #fff; font-size: 0.75rem; padding: 3px 10px; border-radius: 50px; }
 .badge-price { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
 .price-original { text-decoration: line-through; color: var(--muted); font-size: 0.9rem; }
-.step-num { width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--copper)); border-radius: 50%;
+.step-num { width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--copper)); border-radius: 50%; color: #fff;
   display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;
   font-family: 'Rajdhani', sans-serif; box-shadow: 0 4px 12px rgba(212,114,42,0.35); }
 .map-container { border-radius: 16px; overflow: hidden; border: 1px solid rgba(184,115,51,0.25); }
@@ -113,18 +113,8 @@
         </div>
       </div>
       <div class="col-lg-6 text-center">
-        <div style="background:linear-gradient(135deg,#1a1a1a,#0e0e0e);border-radius:24px;border:1px solid rgba(184,115,51,0.35);padding:3rem;position:relative;box-shadow:0 0 40px rgba(184,115,51,0.1);">
-          <i class="bi bi-broadcast" style="font-size:8rem;color:var(--primary);opacity:0.9;"></i>
-          <div style="position:absolute;top:20px;right:20px;background:rgba(212,114,42,0.12);border:1px solid rgba(184,115,51,0.4);border-radius:10px;padding:10px 16px;font-size:0.8rem;">
-            <div style="color:var(--primary);font-weight:700;"><i class="bi bi-circle-fill me-1" style="font-size:0.5rem;"></i>LIVE</div>
-            <div class="text-white fw-semibold">Vehicle Tracked</div>
-            <div style="color:var(--muted);" class="small">Mumbai, MH</div>
-          </div>
-          <div style="position:absolute;bottom:20px;left:20px;background:rgba(14,14,14,0.95);border:1px solid rgba(184,115,51,0.25);border-radius:10px;padding:10px 16px;font-size:0.8rem;">
-            <div style="color:var(--muted);">Speed</div>
-            <div class="text-white fw-bold">42 km/h</div>
-          </div>
-        </div>
+        {% load static %}
+        <img src="{% static 'images/logo/dggear-hero.png' %}" alt="DGGEAR GPS Device" class="img-fluid d-block mx-auto" style="max-width:520px;width:100%;">
       </div>
     </div>
 
@@ -153,7 +143,7 @@
   <div class="container">
     <div class="text-center mb-5">
       <div class="section-label mb-2">Why Choose Us</div>
-      <h2 class="fw-bold text-white">Built for Indian Roads</h2>
+      <h2 class="fw-bold text-dark">Built for Indian Roads</h2>
       <p class="text-secondary">Every feature engineered for real-world vehicle security in India.</p>
     </div>
     <div class="row g-4">
@@ -161,7 +151,7 @@
       <div class="col-md-6 col-lg-4">
         <div class="p-4 h-100" style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:14px;">
           <div class="feature-icon mb-3"><i class="bi bi-{{ icon }}"></i></div>
-          <h6 class="text-white fw-bold">{{ title }}</h6>
+          <h6 class="text-dark fw-bold">{{ title }}</h6>
           <p class="text-secondary small mb-0">{{ desc }}</p>
         </div>
       </div>
@@ -170,7 +160,7 @@
       <div class="col-md-6 col-lg-4">
         <div class="p-4 h-100" style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:14px;">
           <div class="feature-icon mb-3"><i class="bi bi-{{ item.0 }}"></i></div>
-          <h6 class="text-white fw-bold">{{ item.1 }}</h6>
+          <h6 class="text-dark fw-bold">{{ item.1 }}</h6>
           <p class="text-secondary small mb-0">{{ item.2 }}</p>
         </div>
       </div>
@@ -179,42 +169,42 @@
       <div class="col-md-6 col-lg-4">
         <div class="p-4 h-100" style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:14px;">
           <div class="feature-icon mb-3"><i class="bi bi-geo-alt"></i></div>
-          <h6 class="text-white fw-bold">Real-Time GPS Tracking</h6>
+          <h6 class="text-dark fw-bold">Real-Time GPS Tracking</h6>
           <p class="text-secondary small mb-0">Track your vehicle's exact location live on your phone, anywhere in India.</p>
         </div>
       </div>
       <div class="col-md-6 col-lg-4">
         <div class="p-4 h-100" style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:14px;">
           <div class="feature-icon mb-3"><i class="bi bi-bell"></i></div>
-          <h6 class="text-white fw-bold">Instant Theft Alerts</h6>
+          <h6 class="text-dark fw-bold">Instant Theft Alerts</h6>
           <p class="text-secondary small mb-0">Get SMS + app notifications the moment your vehicle is moved without permission.</p>
         </div>
       </div>
       <div class="col-md-6 col-lg-4">
         <div class="p-4 h-100" style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:14px;">
           <div class="feature-icon mb-3"><i class="bi bi-power"></i></div>
-          <h6 class="text-white fw-bold">Remote Engine Cut-Off</h6>
+          <h6 class="text-dark fw-bold">Remote Engine Cut-Off</h6>
           <p class="text-secondary small mb-0">Remotely disable the engine from your phone if your vehicle is stolen.</p>
         </div>
       </div>
       <div class="col-md-6 col-lg-4">
         <div class="p-4 h-100" style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:14px;">
           <div class="feature-icon mb-3"><i class="bi bi-battery-charging"></i></div>
-          <h6 class="text-white fw-bold">Long Battery Life</h6>
+          <h6 class="text-dark fw-bold">Long Battery Life</h6>
           <p class="text-secondary small mb-0">Up to 20 days standby on our wireless trackers — no frequent recharging needed.</p>
         </div>
       </div>
       <div class="col-md-6 col-lg-4">
         <div class="p-4 h-100" style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:14px;">
           <div class="feature-icon mb-3"><i class="bi bi-tools"></i></div>
-          <h6 class="text-white fw-bold">Easy Installation</h6>
+          <h6 class="text-dark fw-bold">Easy Installation</h6>
           <p class="text-secondary small mb-0">Professional installation support included. Compatible with 99% of Indian vehicles.</p>
         </div>
       </div>
       <div class="col-md-6 col-lg-4">
         <div class="p-4 h-100" style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:14px;">
           <div class="feature-icon mb-3"><i class="bi bi-headset"></i></div>
-          <h6 class="text-white fw-bold">24/7 Support</h6>
+          <h6 class="text-dark fw-bold">24/7 Support</h6>
           <p class="text-secondary small mb-0">Our support team is always ready via WhatsApp, call, or email — any time of day.</p>
         </div>
       </div>
@@ -227,7 +217,7 @@
   <div class="container">
     <div class="text-center mb-5">
       <div class="section-label mb-2">What You Get</div>
-      <h2 class="fw-bold text-white">10 Powerful Features</h2>
+      <h2 class="fw-bold text-dark">10 Powerful Features</h2>
       <p class="text-secondary">Everything your GPS tracker does — swipe to explore.</p>
     </div>
 
@@ -267,12 +257,12 @@
 </section>
 
 <!-- Featured Products -->
-<section class="py-5" style="background:#1a1a1a;border-top:1px solid rgba(184,115,51,0.15);">
+<section class="py-5" style="background:var(--dark-2);border-top:1px solid rgba(184,115,51,0.15);">
   <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-5">
       <div>
         <div class="section-label mb-1">Our Products</div>
-        <h2 class="fw-bold text-white mb-0">Best Sellers</h2>
+        <h2 class="fw-bold text-dark mb-0">Best Sellers</h2>
       </div>
       <a href="{% url 'store:shop' %}" class="btn btn-outline-primary">View All <i class="bi bi-arrow-right ms-1"></i></a>
     </div>
@@ -280,6 +270,9 @@
       {% for product in featured_products %}
       <div class="col-md-6 col-lg-5">
         <div class="product-card h-100">
+          {% if product.slug == 'track-my-car-wireless-gps-tracker' %}
+          {% include 'store/_wireless_carousel.html' %}
+          {% else %}
           <a href="{% url 'store:product_detail' product.slug %}">
             {% if product.image %}
             <img src="{{ product.image.url }}" alt="{{ product.name }}">
@@ -287,12 +280,13 @@
             <div class="product-img-placeholder"><i class="bi bi-broadcast"></i></div>
             {% endif %}
           </a>
+          {% endif %}
           <div class="p-4">
             {% if product.discount_percent %}
             <span class="badge-discount mb-2 d-inline-block">{{ product.discount_percent }}% OFF</span>
             {% endif %}
-            <h6 class="text-white fw-bold mb-1">
-              <a href="{% url 'store:product_detail' product.slug %}" class="text-white">{{ product.name }}</a>
+            <h6 class="text-dark fw-bold mb-1">
+              <a href="{% url 'store:product_detail' product.slug %}" class="text-dark">{{ product.name }}</a>
             </h6>
             <p class="text-secondary small mb-3">{{ product.short_description }}</p>
             <div class="d-flex align-items-center justify-content-between">
@@ -322,7 +316,7 @@
   <div class="container">
     <div class="text-center mb-5">
       <div class="section-label mb-2">Simple Setup</div>
-      <h2 class="fw-bold text-white">How It Works</h2>
+      <h2 class="fw-bold text-dark">How It Works</h2>
     </div>
     <div class="row g-4 justify-content-center">
       {% for step in steps %}
@@ -330,22 +324,22 @@
       {% empty %}
       <div class="col-md-3 text-center">
         <div class="step-num mx-auto mb-3">1</div>
-        <h6 class="text-white fw-bold">Order Online</h6>
+        <h6 class="text-dark fw-bold">Order Online</h6>
         <p class="text-secondary small">Choose your tracker and order with free delivery across India.</p>
       </div>
       <div class="col-md-3 text-center">
         <div class="step-num mx-auto mb-3">2</div>
-        <h6 class="text-white fw-bold">Install in Minutes</h6>
+        <h6 class="text-dark fw-bold">Install in Minutes</h6>
         <p class="text-secondary small">Our team assists with professional installation.</p>
       </div>
       <div class="col-md-3 text-center">
         <div class="step-num mx-auto mb-3">3</div>
-        <h6 class="text-white fw-bold">Download the App</h6>
+        <h6 class="text-dark fw-bold">Download the App</h6>
         <p class="text-secondary small">Set up your DGgear app and link your device in under 5 minutes.</p>
       </div>
       <div class="col-md-3 text-center">
         <div class="step-num mx-auto mb-3">4</div>
-        <h6 class="text-white fw-bold">Track Anywhere</h6>
+        <h6 class="text-dark fw-bold">Track Anywhere</h6>
         <p class="text-secondary small">Monitor your vehicle 24/7 from your phone. Get alerts instantly.</p>
       </div>
       {% endfor %}
@@ -354,11 +348,11 @@
 </section>
 
 <!-- Live Tracking Demo -->
-<section class="py-5" style="background:#1a1a1a;border-top:1px solid rgba(184,115,51,0.15);">
+<section class="py-5" style="background:var(--dark-2);border-top:1px solid rgba(184,115,51,0.15);">
   <div class="container">
     <div class="text-center mb-4">
       <div class="section-label mb-2">Live Demo</div>
-      <h2 class="fw-bold text-white">See It In Action</h2>
+      <h2 class="fw-bold text-dark">See It In Action</h2>
       <p class="text-secondary">This is what your vehicle tracking looks like in real-time.</p>
     </div>
     <div class="map-container" style="height:400px;">
@@ -377,7 +371,7 @@
   <div class="container">
     <div class="text-center mb-5">
       <div class="section-label mb-2">Customer Stories</div>
-      <h2 class="fw-bold text-white">What Riders Say</h2>
+      <h2 class="fw-bold text-dark">What Riders Say</h2>
     </div>
     <div class="row g-4">
       <div class="col-md-4">
@@ -385,8 +379,8 @@
           <div class="stars mb-2">★★★★★</div>
           <p class="text-secondary">"My Royal Enfield was stolen at 2AM. The DGgear alert woke me up and I recovered it within the hour with police help. Best ₹3000 I ever spent."</p>
           <div class="d-flex align-items-center gap-3 mt-3">
-            <div style="width:42px;height:42px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">R</div>
-            <div><div class="text-white fw-semibold">Rahul Sharma</div><div class="text-secondary small">Pune, Maharashtra</div></div>
+            <div style="width:42px;height:42px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;">R</div>
+            <div><div class="text-dark fw-semibold">Rahul Sharma</div><div class="text-secondary small">Pune, Maharashtra</div></div>
           </div>
         </div>
       </div>
@@ -395,8 +389,8 @@
           <div class="stars mb-2">★★★★★</div>
           <p class="text-secondary">"Installation was super easy and the app works flawlessly. I can see my Activa's location live from my office. Totally worth it!"</p>
           <div class="d-flex align-items-center gap-3 mt-3">
-            <div style="width:42px;height:42px;background:#8b5cf6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">P</div>
-            <div><div class="text-white fw-semibold">Priya Nair</div><div class="text-secondary small">Bangalore, Karnataka</div></div>
+            <div style="width:42px;height:42px;background:#8b5cf6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;">P</div>
+            <div><div class="text-dark fw-semibold">Priya Nair</div><div class="text-secondary small">Bangalore, Karnataka</div></div>
           </div>
         </div>
       </div>
@@ -405,8 +399,8 @@
           <div class="stars mb-2">★★★★☆</div>
           <p class="text-secondary">"Great product, fast delivery. The remote engine cut-off is a game changer. My Swift is now completely secure. Customer support was very helpful."</p>
           <div class="d-flex align-items-center gap-3 mt-3">
-            <div style="width:42px;height:42px;background:#10b981;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">A</div>
-            <div><div class="text-white fw-semibold">Arjun Mehta</div><div class="text-secondary small">Delhi, NCR</div></div>
+            <div style="width:42px;height:42px;background:#10b981;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;">A</div>
+            <div><div class="text-dark fw-semibold">Arjun Mehta</div><div class="text-secondary small">Delhi, NCR</div></div>
           </div>
         </div>
       </div>
@@ -415,10 +409,10 @@
 </section>
 
 <!-- CTA Banner -->
-<section class="py-5" style="background:linear-gradient(135deg,#1a0e06,#2e1a0a,#1a0e06);border-top:1px solid rgba(184,115,51,0.3);border-bottom:1px solid rgba(184,115,51,0.3);">
+<section class="py-5" style="background:linear-gradient(135deg,#fdf3ea,#f8e4d2,#fdf3ea);border-top:1px solid rgba(184,115,51,0.3);border-bottom:1px solid rgba(184,115,51,0.3);">
   <div class="container text-center">
-    <h2 class="fw-bold text-white mb-3" style="font-family:'Rajdhani',sans-serif;font-size:2.2rem;letter-spacing:1px;">Secure Your Vehicle Today</h2>
-    <p class="mb-4" style="color:rgba(237,232,227,0.75);">Join 50,000+ Indians who trust DGgear to protect their vehicles.</p>
+    <h2 class="fw-bold text-dark mb-3" style="font-family:'Rajdhani',sans-serif;font-size:2.2rem;letter-spacing:1px;">Secure Your Vehicle Today</h2>
+    <p class="mb-4" style="color:var(--muted);">Join 50,000+ Indians who trust DGgear to protect their vehicles.</p>
     <a href="{% url 'store:shop' %}" class="btn btn-lg px-5 fw-bold" style="background:var(--primary);color:#fff;border:none;box-shadow:0 4px 20px rgba(212,114,42,0.4);">
       <i class="bi bi-bag me-2"></i>Shop Now — Free Delivery
     </a>

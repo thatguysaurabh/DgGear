@@ -2,19 +2,23 @@
 {% block title %}Checkout — DGgear{% endblock %}
 
 {% block extra_css %}
-.form-control, .form-select { background: var(--dark-2); border: 1px solid var(--dark-3); color: #fff; border-radius: 10px; padding: 12px 16px; }
-.form-control:focus, .form-select:focus { background: var(--dark-2); border-color: var(--primary); color: #fff; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+.form-control, .form-select { background: var(--dark-2); border: 1px solid var(--dark-3); color: var(--light); border-radius: 10px; padding: 12px 16px; }
+.form-control:focus, .form-select:focus { background: var(--dark-2); border-color: var(--primary); color: var(--light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
 .form-label { color: var(--muted); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; }
 .form-select option { background: var(--dark-2); }
 .summary-card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 16px; }
 .summary-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--dark-3); }
 .summary-item:last-child { border-bottom: none; }
 .section-card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 16px; padding: 28px; }
+.promo-box .form-control { padding: 10px 14px; background: var(--dark); }
+.promo-box .input-group .btn { border-radius: 0 10px 10px 0; }
+.promo-applied { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
+  border: 1px dashed #198754; border-radius: 10px; background: rgba(25,135,84,0.07); }
 {% endblock %}
 
 {% block content %}
 <div class="container py-5">
-  <h2 class="fw-bold text-white mb-4"><i class="bi bi-bag-check me-2 text-primary"></i>Checkout</h2>
+  <h2 class="fw-bold text-dark mb-4"><i class="bi bi-bag-check me-2 text-primary"></i>Checkout</h2>
 
   <form method="post" action="{% url 'orders:place_order' %}" id="checkout-form">
     {% csrf_token %}
@@ -27,7 +31,7 @@
       <!-- Delivery Details -->
       <div class="col-lg-7">
         <div class="section-card mb-4">
-          <h5 class="text-white fw-bold mb-4"><i class="bi bi-person me-2 text-primary"></i>Personal Details</h5>
+          <h5 class="text-dark fw-bold mb-4"><i class="bi bi-person me-2 text-primary"></i>Personal Details</h5>
           <div class="row g-3">
             <div class="col-12">
               <label class="form-label">Full Name *</label>
@@ -45,7 +49,7 @@
         </div>
 
         <div class="section-card">
-          <h5 class="text-white fw-bold mb-4"><i class="bi bi-geo-alt me-2 text-primary"></i>Delivery Address</h5>
+          <h5 class="text-dark fw-bold mb-4"><i class="bi bi-geo-alt me-2 text-primary"></i>Delivery Address</h5>
           <div class="row g-3">
             <div class="col-12">
               <label class="form-label">Address *</label>
@@ -79,37 +83,68 @@
       <!-- Order Summary -->
       <div class="col-lg-5">
         <div class="summary-card p-4">
-          <h5 class="text-white fw-bold mb-4">Order Summary</h5>
+          <h5 class="text-dark fw-bold mb-4">Order Summary</h5>
           {% for item in items %}
           <div class="summary-item">
             <span class="text-secondary">{{ item.name }} × {{ item.quantity }}</span>
-            <span class="text-white">₹{{ item.subtotal }}</span>
+            <span class="text-dark">₹{{ item.subtotal }}</span>
           </div>
           {% endfor %}
+          <div class="summary-item">
+            <span class="text-secondary">Subtotal</span>
+            <span class="text-dark">₹<span id="subtotal-amount">{{ subtotal }}</span></span>
+          </div>
+          <div class="summary-item text-success" id="discount-row" {% if not promo %}style="display:none;"{% endif %}>
+            <span><i class="bi bi-tag-fill me-1"></i>Discount (<span id="discount-code">{{ promo.code }}</span>)</span>
+            <span>− ₹<span id="discount-amount">{{ discount }}</span></span>
+          </div>
           <div class="summary-item">
             <span class="text-secondary">Shipping</span>
             <span class="text-success">FREE</span>
           </div>
-          <div class="d-flex justify-content-between text-white fw-bold fs-5 mt-3 mb-4">
-            <span>Total</span><span class="text-primary">₹{{ total }}</span>
+
+          <!-- Promo code -->
+          <div class="promo-box mt-3">
+            <div id="promo-applied" class="promo-applied" {% if not promo %}style="display:none;"{% endif %}>
+              <span><i class="bi bi-check-circle-fill text-success me-2"></i><strong id="applied-code">{{ promo.code }}</strong> applied</span>
+              <button type="button" class="btn btn-link btn-sm text-danger p-0" id="promo-remove-btn">Remove</button>
+            </div>
+            <div id="promo-entry" {% if promo %}style="display:none;"{% endif %}>
+              <label class="form-label" for="promo-input">Have a promo code?</label>
+              <div class="input-group">
+                <input type="text" id="promo-input" class="form-control text-uppercase" placeholder="Enter code" autocomplete="off">
+                <button type="button" class="btn btn-primary px-4" id="promo-apply-btn">Apply</button>
+              </div>
+              {% if signup_promo %}
+              <div class="small mt-2 promo-hint">
+                <i class="bi bi-gift-fill text-primary me-1"></i>Your welcome code:
+                <a href="#" id="promo-hint-code" class="fw-bold">{{ signup_promo.code }}</a> — {{ signup_promo.discount_percent }}% off
+              </div>
+              {% endif %}
+            </div>
+            <div id="promo-message" class="small mt-2"></div>
+          </div>
+
+          <div class="d-flex justify-content-between text-dark fw-bold fs-5 mt-3 mb-4">
+            <span>Total</span><span class="text-primary">₹<span id="total-amount">{{ total }}</span></span>
           </div>
 
           <!-- Payment Method -->
           <div class="mb-4">
-            <h6 class="text-white fw-bold mb-3">Payment Method</h6>
+            <h6 class="text-dark fw-bold mb-3">Payment Method</h6>
             <div class="d-flex flex-column gap-2">
               {% if razorpay_key %}
               <label class="p-3 rounded-3 cursor-pointer" style="border:2px solid var(--primary);background:rgba(59,130,246,0.07);cursor:pointer;">
                 <input type="radio" name="payment_method" value="online" id="pay_online" checked class="me-2">
                 <i class="bi bi-credit-card text-primary me-1"></i>
-                <span class="text-white fw-semibold">Pay Online</span>
+                <span class="text-dark fw-semibold">Pay Online</span>
                 <div class="text-secondary small ms-4 mt-1">UPI · Cards · Net Banking · Wallets · EMI</div>
               </label>
               {% endif %}
               <label class="p-3 rounded-3" style="border:1px solid var(--dark-3);background:var(--dark-3);cursor:pointer;" id="cod-label">
                 <input type="radio" name="payment_method" value="cod" id="pay_cod" {% if not razorpay_key %}checked{% endif %} class="me-2">
                 <i class="bi bi-cash-coin text-success me-1"></i>
-                <span class="text-white fw-semibold">Cash on Delivery</span>
+                <span class="text-dark fw-semibold">Cash on Delivery</span>
                 <div class="text-secondary small ms-4 mt-1">Pay when your order arrives at your door</div>
               </label>
             </div>
@@ -141,6 +176,60 @@ document.querySelectorAll('input[name=payment_method]').forEach(function(radio) 
     });
   });
 });
+
+// Promo code
+(function() {
+  var csrf = document.querySelector('#checkout-form [name=csrfmiddlewaretoken]').value;
+  var input = document.getElementById('promo-input');
+  var msg = document.getElementById('promo-message');
+
+  function showTotals(data) {
+    document.getElementById('subtotal-amount').textContent = data.subtotal;
+    document.getElementById('discount-amount').textContent = data.discount;
+    document.getElementById('total-amount').textContent = data.total;
+    document.getElementById('discount-code').textContent = data.code;
+    document.getElementById('applied-code').textContent = data.code;
+    document.getElementById('discount-row').style.display = data.code ? '' : 'none';
+    document.getElementById('promo-applied').style.display = data.code ? '' : 'none';
+    document.getElementById('promo-entry').style.display = data.code ? 'none' : '';
+  }
+
+  function post(url, body) {
+    return fetch(url, {
+      method: 'POST',
+      headers: {'X-CSRFToken': csrf, 'Content-Type': 'application/x-www-form-urlencoded'},
+      body: body || '',
+    }).then(function(r) { return r.json(); });
+  }
+
+  function apply() {
+    msg.className = 'small mt-2';
+    msg.textContent = '';
+    post("{% url 'orders:apply_promo' %}", 'code=' + encodeURIComponent(input.value.trim()))
+      .then(function(data) {
+        if (data.error) { msg.className = 'small mt-2 text-danger'; msg.textContent = data.error; return; }
+        showTotals(data);
+        msg.className = 'small mt-2 text-success';
+        msg.textContent = data.message;
+      })
+      .catch(function() { msg.className = 'small mt-2 text-danger'; msg.textContent = 'Could not apply the code. Please try again.'; });
+  }
+
+  document.getElementById('promo-apply-btn').addEventListener('click', apply);
+  input.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
+
+  var hint = document.getElementById('promo-hint-code');
+  if (hint) hint.addEventListener('click', function(e) { e.preventDefault(); input.value = hint.textContent; apply(); });
+
+  document.getElementById('promo-remove-btn').addEventListener('click', function() {
+    post("{% url 'orders:remove_promo' %}").then(function(data) {
+      showTotals(data);
+      input.value = '';
+      msg.className = 'small mt-2 text-secondary';
+      msg.textContent = 'Promo code removed.';
+    });
+  });
+})();
 
 document.getElementById('place-order-btn').addEventListener('click', function() {
   var form = document.getElementById('checkout-form');

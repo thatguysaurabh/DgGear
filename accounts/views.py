@@ -4,6 +4,13 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from orders.models import Order
+from orders.promo import SIGNUP_PROMO_CODE, validate_promo
+
+
+def _offer_signup_promo(request, user):
+    promo, _ = validate_promo(SIGNUP_PROMO_CODE, user)
+    if promo:
+        messages.info(request, f'🎁 Use promo code {promo.code} at checkout to get {promo.discount_percent}% off your order!')
 
 
 def register_view(request):
@@ -15,6 +22,7 @@ def register_view(request):
             user = form.save()
             login(request, user)
             messages.success(request, 'Account created! Welcome to DGgear.')
+            _offer_signup_promo(request, user)
             return redirect('store:home')
     else:
         form = UserCreationForm()
@@ -30,6 +38,7 @@ def login_view(request):
             user = form.get_user()
             login(request, user)
             messages.success(request, f'Welcome back, {user.username}!')
+            _offer_signup_promo(request, user)
             return redirect(request.GET.get('next', 'store:home'))
         else:
             messages.error(request, 'Invalid username or password.')

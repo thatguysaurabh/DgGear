@@ -31,3 +31,13 @@ build/
 
 # Byte-compiled
 *.pyc
+
+.env
+.env.*
+venv/
+db.sqlite3
+db.sqlite3*
+media/
+staticfiles/
+__pycache__/
+*.py[cod]

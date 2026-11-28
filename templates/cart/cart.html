@@ -6,7 +6,7 @@
 .cart-table th { background: var(--dark-3); color: var(--muted); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; border: none; padding: 14px 20px; }
 .cart-table td { border-color: var(--dark-3); padding: 16px 20px; vertical-align: middle; color: var(--light); }
 .cart-table tr:last-child td { border-bottom: none; }
-.qty-input { width: 70px; background: var(--dark-3); border: 1px solid #475569; color: #fff; border-radius: 8px; padding: 6px 10px; text-align: center; }
+.qty-input { width: 70px; background: var(--dark-3); border: 1px solid var(--dark-3); color: var(--light); border-radius: 8px; padding: 6px 10px; text-align: center; }
 .qty-input:focus { outline: none; border-color: var(--primary); }
 .product-thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; background: var(--dark-3); }
 .summary-card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 16px; }
@@ -14,7 +14,7 @@
 
 {% block content %}
 <div class="container py-5">
-  <h2 class="fw-bold text-white mb-4"><i class="bi bi-cart3 me-2 text-primary"></i>Your Cart</h2>
+  <h2 class="fw-bold text-dark mb-4"><i class="bi bi-cart3 me-2 text-primary"></i>Your Cart</h2>
 
   {% if items %}
   <div class="row g-4">
@@ -70,7 +70,7 @@
 
     <div class="col-lg-4">
       <div class="summary-card p-4">
-        <h5 class="text-white fw-bold mb-4">Order Summary</h5>
+        <h5 class="text-dark fw-bold mb-4">Order Summary</h5>
         <div class="d-flex justify-content-between text-secondary mb-2">
           <span>Subtotal</span><span>₹{{ total }}</span>
         </div>
@@ -78,7 +78,7 @@
           <span>Shipping</span><span class="text-success">FREE</span>
         </div>
         <hr class="border-secondary">
-        <div class="d-flex justify-content-between text-white fw-bold fs-5 mb-4">
+        <div class="d-flex justify-content-between text-dark fw-bold fs-5 mb-4">
           <span>Total</span><span class="text-primary">₹{{ total }}</span>
         </div>
         <a href="{% url 'orders:checkout' %}" class="btn btn-primary w-100 btn-lg">
@@ -99,7 +99,7 @@
   {% else %}
   <div class="text-center py-5">
     <i class="bi bi-cart-x text-secondary" style="font-size:4rem;"></i>
-    <h5 class="text-white mt-3">Your cart is empty</h5>
+    <h5 class="text-dark mt-3">Your cart is empty</h5>
     <p class="text-secondary">Add some GPS trackers to get started.</p>
     <a href="{% url 'store:shop' %}" class="btn btn-primary mt-2">Browse Products</a>
   </div>

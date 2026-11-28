@@ -9,6 +9,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 
 from .models import Order, OrderItem
+from .promo import SESSION_KEY, SIGNUP_PROMO_CODE, cart_totals, validate_promo
 from store.models import Product
 
 
@@ -16,8 +17,15 @@ def _get_cart(request):
     return request.session.get('cart', {})
 
 
-def _cart_total(cart):
-    return sum(item['price'] * item['quantity'] for item in cart.values())
+def _totals_json(totals):
+    promo = totals['promo']
+    return {
+        'subtotal': str(totals['subtotal']),
+        'discount': str(totals['discount']),
+        'total': str(totals['total']),
+        'code': promo.code if promo else '',
+        'percent': promo.discount_percent if promo else 0,
+    }
 
 
 @login_required
@@ -26,16 +34,37 @@ def checkout(request):
     if not cart:
         return redirect('cart:cart_detail')
     items = []
-    total = 0
     for pid, item in cart.items():
         subtotal = item['price'] * item['quantity']
-        total += subtotal
         items.append({**item, 'id': pid, 'subtotal': subtotal})
+    totals = cart_totals(request)
+    signup_promo = None
+    if totals['promo'] is None:
+        signup_promo, _ = validate_promo(SIGNUP_PROMO_CODE, request.user)
     return render(request, 'orders/checkout.html', {
         'items': items,
-        'total': total,
+        **totals,
+        'signup_promo': signup_promo,
         'razorpay_key': settings.RAZORPAY_KEY_ID,
     })
+
+
+@login_required
+@require_POST
+def apply_promo(request):
+    promo, error = validate_promo(request.POST.get('code'), request.user)
+    if error:
+        return JsonResponse({'error': error}, status=400)
+    request.session[SESSION_KEY] = promo.code
+    totals = cart_totals(request)
+    return JsonResponse({**_totals_json(totals), 'message': f'{promo.code} applied — you save ₹{totals["discount"]}!'})
+
+
+@login_required
+@require_POST
+def remove_promo(request):
+    request.session.pop(SESSION_KEY, None)
+    return JsonResponse(_totals_json(cart_totals(request)))
 
 
 @login_required
@@ -50,7 +79,7 @@ def create_razorpay_order(request):
     if not cart:
         return JsonResponse({'error': 'Cart is empty'}, status=400)
 
-    total = _cart_total(cart)
+    total = cart_totals(request)['total']
     client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
     rz_order = client.order.create({
         'amount': int(total * 100),  # paise
@@ -67,7 +96,8 @@ def place_order(request):
     if not cart:
         return redirect('cart:cart_detail')
 
-    total = _cart_total(cart)
+    totals = cart_totals(request)
+    promo = totals['promo']
     payment_method = request.POST.get('payment_method', 'cod')
     razorpay_payment_id = request.POST.get('razorpay_payment_id', '')
     razorpay_order_id = request.POST.get('razorpay_order_id', '')
@@ -84,11 +114,12 @@ def place_order(request):
             return render(request, 'orders/checkout.html', {
                 'error': 'Payment verification failed. Please try again.',
                 'items': [],
-                'total': total,
+                **totals,
                 'razorpay_key': settings.RAZORPAY_KEY_ID,
             })
 
     order = Order.objects.create(
+        user=request.user,
         name=request.POST['name'],
         email=request.POST['email'],
         phone=request.POST['phone'],
@@ -96,7 +127,9 @@ def place_order(request):
         city=request.POST['city'],
         state=request.POST['state'],
         pincode=request.POST['pincode'],
-        total=total,
+        promo_code=promo.code if promo else '',
+        discount=totals['discount'],
+        total=totals['total'],
         razorpay_payment_id=razorpay_payment_id,
         razorpay_order_id=razorpay_order_id,
         payment_method=payment_method,
@@ -117,6 +150,7 @@ def place_order(request):
         )
 
     request.session['cart'] = {}
+    request.session.pop(SESSION_KEY, None)
     request.session.modified = True
     return redirect('orders:confirmation', order_id=order.id)
 

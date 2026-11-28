@@ -7,18 +7,18 @@
     <div style="width:90px;height:90px;background:rgba(59,130,246,0.15);border:2px solid var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
       <i class="bi bi-check-lg text-primary" style="font-size:2.5rem;"></i>
     </div>
-    <h2 class="fw-bold text-white">Order Confirmed!</h2>
+    <h2 class="fw-bold text-dark">Order Confirmed!</h2>
     <p class="text-secondary">Thank you, {{ order.name }}! Your order #{{ order.id }} has been placed successfully.</p>
   </div>
 
   <div class="row justify-content-center g-4">
     <div class="col-lg-7">
       <div style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:16px;padding:28px;">
-        <h5 class="text-white fw-bold mb-4">Order Details</h5>
+        <h5 class="text-dark fw-bold mb-4">Order Details</h5>
         <div class="row g-3 mb-4">
           <div class="col-6">
             <div class="text-secondary small">Order ID</div>
-            <div class="text-white fw-semibold">#{{ order.id }}</div>
+            <div class="text-dark fw-semibold">#{{ order.id }}</div>
           </div>
           <div class="col-6">
             <div class="text-secondary small">Status</div>
@@ -26,27 +26,33 @@
           </div>
           <div class="col-6">
             <div class="text-secondary small">Phone</div>
-            <div class="text-white">{{ order.phone }}</div>
+            <div class="text-dark">{{ order.phone }}</div>
           </div>
           <div class="col-6">
             <div class="text-secondary small">Email</div>
-            <div class="text-white">{{ order.email }}</div>
+            <div class="text-dark">{{ order.email }}</div>
           </div>
           <div class="col-12">
             <div class="text-secondary small">Delivery Address</div>
-            <div class="text-white">{{ order.address }}, {{ order.city }}, {{ order.state }} — {{ order.pincode }}</div>
+            <div class="text-dark">{{ order.address }}, {{ order.city }}, {{ order.state }} — {{ order.pincode }}</div>
           </div>
         </div>
 
-        <h6 class="text-white fw-bold mb-3">Items Ordered</h6>
+        <h6 class="text-dark fw-bold mb-3">Items Ordered</h6>
         {% for item in order.items.all %}
         <div class="d-flex justify-content-between py-2 border-bottom border-secondary">
           <span class="text-secondary">{{ item.product_name }} × {{ item.quantity }}</span>
-          <span class="text-white">₹{{ item.subtotal }}</span>
+          <span class="text-dark">₹{{ item.subtotal }}</span>
         </div>
         {% endfor %}
+        {% if order.discount %}
+        <div class="d-flex justify-content-between pt-3 text-success">
+          <span><i class="bi bi-tag-fill me-1"></i>Discount ({{ order.promo_code }})</span>
+          <span>− ₹{{ order.discount }}</span>
+        </div>
+        {% endif %}
         <div class="d-flex justify-content-between pt-3">
-          <span class="text-white fw-bold">Total Paid</span>
+          <span class="text-dark fw-bold">Total Paid</span>
           <span class="text-primary fw-bold fs-5">₹{{ order.total }}</span>
         </div>
       </div>

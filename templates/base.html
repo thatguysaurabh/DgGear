@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}DGgear — Smart GPS Trackers{% endblock %}</title>
+  {% load static %}
+  <link rel="icon" type="image/png" href="{% static 'images/logo/favicon.png' %}">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>
@@ -12,11 +14,20 @@
       --primary: #d4722a;
       --primary-dark: #b85e1a;
       --copper: #b87333;
+      --dark: #ffffff;
+      --dark-2: #f7f5f2;
+      --dark-3: #e6e0da;
+      --light: #1e1e1e;
+      --muted: #6b6158;
+    }
+    /* Navbar and footer keep the dark palette */
+    .navbar, footer {
       --dark: #141414;
       --dark-2: #1e1e1e;
       --dark-3: #2e2e2e;
       --light: #ede8e3;
       --muted: #9a8f84;
+      color: var(--light);
     }
     * { box-sizing: border-box; }
     body { background: var(--dark); color: var(--light); font-family: 'Inter', 'Segoe UI', sans-serif; }
@@ -30,7 +41,7 @@
       border-bottom: 1px solid rgba(184,115,51,0.25);
       position: sticky; top: 0; z-index: 1000;
     }
-    .navbar-brand img { height: 70px; width: auto; display: block; }
+    .navbar-brand img { height: 56px; width: 56px; display: block; }
     .navbar-brand-text { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.6rem; letter-spacing: 1px; color: #fff !important; }
     .navbar-brand-text span { color: var(--primary); }
     .nav-link { color: var(--muted) !important; font-weight: 500; transition: color .2s; }
@@ -45,6 +56,28 @@
     /* Cards */
     .card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 12px; }
     .card:hover { border-color: var(--copper); transition: border-color .2s; }
+
+    /* Product image slideshow */
+    .product-carousel .carousel-control-prev, .product-carousel .carousel-control-next { width: 14%; }
+    .product-carousel .carousel-control-prev-icon, .product-carousel .carousel-control-next-icon {
+      background-color: rgba(0,0,0,0.45); border-radius: 50%; background-size: 55%; width: 2.2rem; height: 2.2rem; }
+    .product-carousel .carousel-indicators { margin-bottom: 0.4rem; }
+    .product-carousel .carousel-indicators [data-bs-target] { background-color: var(--primary); width: 8px; height: 8px; border-radius: 50%; border: 0; }
+
+    /* Sign-in offer ticker */
+    .offer-bar { display: block; overflow: hidden; white-space: nowrap; color: #fff;
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary), #e8935a, var(--primary), var(--primary-dark));
+      background-size: 200% 100%; animation: offerBg 6s linear infinite; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.5px; }
+    .offer-bar:hover { color: #fff; }
+    .offer-track { display: inline-flex; padding: 8px 0; animation: offerScroll 22s linear infinite; }
+    .offer-bar:hover .offer-track { animation-play-state: paused; }
+    .offer-item { padding: 0 2.5rem; }
+    .offer-item strong { color: #fff6c2; text-shadow: 0 0 8px rgba(255,246,194,0.8); }
+    .offer-item i { display: inline-block; animation: offerPulse 1.2s ease-in-out infinite; }
+    @keyframes offerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes offerBg { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+    @keyframes offerPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+    @media (prefers-reduced-motion: reduce) { .offer-bar, .offer-track, .offer-item i { animation: none; } }
 
     /* Footer */
     footer { background: #0e0e0e; border-top: 1px solid rgba(184,115,51,0.2); }
@@ -82,8 +115,9 @@
 <nav class="navbar navbar-expand-lg">
   <div class="container" style="position:relative;">
     {% load static %}
-    <a class="navbar-brand navbar-dggear" href="{% url 'store:home' %}" style="font-family:'Rajdhani',sans-serif;font-size:1.9rem;font-weight:900;text-transform:uppercase;line-height:1;text-decoration:none;letter-spacing:1px;">
-      <span style="color:#e07030;text-shadow:0 1px 0 #b85010,0 2px 0 #8a3808,0 3px 4px rgba(0,0,0,0.55),0 0 14px rgba(212,114,42,0.2);">DG</span><span style="color:#c8c8c8;text-shadow:0 1px 0 #909090,0 2px 0 #585858,0 3px 4px rgba(0,0,0,0.65);">GEAR</span>
+    <a class="navbar-brand navbar-dggear d-flex align-items-center gap-2" href="{% url 'store:home' %}" style="font-family:'Rajdhani',sans-serif;font-size:1.9rem;font-weight:900;text-transform:uppercase;line-height:1;text-decoration:none;letter-spacing:1px;">
+      <img src="{% static 'images/logo/dggear-logo.png' %}" alt="DGGEAR logo">
+      <span><span style="color:#e07030;text-shadow:0 1px 0 #b85010,0 2px 0 #8a3808,0 3px 4px rgba(0,0,0,0.55),0 0 14px rgba(212,114,42,0.2);">DG</span><span style="color:#c8c8c8;text-shadow:0 1px 0 #909090,0 2px 0 #585858,0 3px 4px rgba(0,0,0,0.65);">GEAR</span></span>
     </a>
     <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
       <i class="bi bi-list text-light fs-4"></i>
@@ -127,6 +161,17 @@
   </div>
 </nav>
 
+<!-- Sign-in offer ticker -->
+{% if not user.is_authenticated %}
+<a href="{% url 'accounts:login' %}" class="offer-bar" aria-label="Sign in and get extra 10% discount">
+  <div class="offer-track" aria-hidden="true">
+    {% for i in "12345678" %}
+    <span class="offer-item"><i class="bi bi-gift-fill me-2"></i>Sign in and get <strong>extra 10% discount</strong></span>
+    {% endfor %}
+  </div>
+</a>
+{% endif %}
+
 <!-- Messages -->
 {% if messages %}
 <div class="container mt-3">
@@ -150,14 +195,15 @@
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-3">
-        <div class="mb-2">
+        <div class="mb-2 d-flex align-items-center gap-2">
+          <img src="{% static 'images/logo/dggear-logo.png' %}" alt="DGGEAR logo" width="56" height="56">
           <span style="font-family:'Rajdhani',sans-serif;font-size:1.7rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;">
             <span style="color:#e07030;text-shadow:0 1px 0 #b85010,0 2px 0 #8a3808,0 3px 4px rgba(0,0,0,0.55);">DG</span><span style="color:#c8c8c8;text-shadow:0 1px 0 #909090,0 2px 0 #585858,0 3px 4px rgba(0,0,0,0.65);">GEAR</span>
           </span>
         </div>
         <p class="text-secondary small">India's trusted GPS tracker for bikes, scooters & cars. Track. Protect. Recover.</p>
         <div class="d-flex gap-3 mt-3">
-          <a href="#" class="text-secondary fs-5"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.instagram.com/dggear2026/" target="_blank" rel="noopener" class="text-secondary fs-5" aria-label="DGGEAR on Instagram"><i class="bi bi-instagram"></i></a>
           <a href="#" class="text-secondary fs-5"><i class="bi bi-facebook"></i></a>
           <a href="#" class="text-secondary fs-5"><i class="bi bi-youtube"></i></a>
         </div>
