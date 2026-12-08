@@ -1,142 +1,491 @@
+
 {% extends 'base.html' %}
+
 {% block title %}{{ product.name }} — DGgear{% endblock %}
 
 {% block extra_css %}
-.product-img-main { width: 100%; border-radius: 16px; background: linear-gradient(135deg, #f3ece5, #e6dcd2);
-  display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; }
-.product-img-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.product-img-main .product-carousel { width: 100%; height: 100%; }
-.product-img-main .product-carousel img { aspect-ratio: 4 / 3; }
-.badge-discount { background: #ef4444; color: #fff; font-size: 0.8rem; padding: 4px 12px; border-radius: 50px; }
-.badge-price { font-size: 2rem; font-weight: 900; color: var(--primary); }
-.price-original { text-decoration: line-through; color: var(--muted); font-size: 1.1rem; }
-.feature-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--dark-3); }
-.feature-item:last-child { border-bottom: none; }
-.trust-badge { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 12px; padding: 14px; text-align: center; }
-.related-card { background: var(--dark-2); border: 1px solid var(--dark-3); border-radius: 12px; overflow: hidden; transition: all .3s; }
-.related-card:hover { border-color: var(--primary); }
-.related-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.related-placeholder { aspect-ratio: 4 / 3; background: linear-gradient(135deg, #f3ece5, #e6dcd2); display:flex; align-items:center; justify-content:center; font-size:2.5rem; color:var(--primary); }
+.product-img-main {
+    width: 100%;
+    border-radius: 16px;
+    background: #f3f3f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.product-img-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.product-img-main .product-carousel {
+    width: 100%;
+    height: 100%;
+}
+
+.product-gallery {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.product-gallery .carousel,
+.product-gallery .carousel-inner,
+.product-gallery .carousel-item {
+    width: 100%;
+    height: 100%;
+}
+
+.product-gallery .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.product-gallery .carousel-control-prev,
+.product-gallery .carousel-control-next {
+    width: 12%;
+}
+
+.product-gallery .carousel-control-prev-icon,
+.product-gallery .carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.65);
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-size: 55%;
+}
+
+.gallery-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.badge-discount {
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.badge-price {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary);
+}
+
+.price-original {
+    text-decoration: line-through;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--dark-3);
+}
+
+.feature-item:last-child {
+    border-bottom: none;
+}
+
+.trust-badge {
+    background: var(--dark-2);
+    border: 1px solid var(--dark-3);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+.related-card {
+    background: var(--dark-2);
+    border: 1px solid var(--dark-3);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all .3s;
+}
+
+.related-card:hover {
+    border-color: var(--primary);
+}
+
+.related-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    display: block;
+    background: #f3f3f3;
+}
+
+.related-placeholder {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, #f3ece5, #e6dcd2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--primary);
+}
 {% endblock %}
+
 
 {% block content %}
 <div class="container py-5">
 
-  <!-- Breadcrumb -->
-  <nav aria-label="breadcrumb" class="mb-4">
-    <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="{% url 'store:home' %}" class="text-secondary">Home</a></li>
-      <li class="breadcrumb-item"><a href="{% url 'store:shop' %}" class="text-secondary">Shop</a></li>
-      <li class="breadcrumb-item active text-dark">{{ product.name }}</li>
-    </ol>
-  </nav>
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{% url 'store:home' %}" class="text-secondary">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{% url 'store:shop' %}" class="text-secondary">Shop</a>
+            </li>
+            <li class="breadcrumb-item active text-dark">
+                {{ product.name }}
+            </li>
+        </ol>
+    </nav>
 
-  <div class="row g-5">
-    <!-- Image -->
-    <div class="col-lg-5">
-      <div class="product-img-main">
-        {% if product.slug == 'track-my-car-wireless-gps-tracker' %}
-        {% include 'store/_wireless_carousel.html' %}
-        {% elif product.image %}
-        <img src="{{ product.image.url }}" alt="{{ product.name }}">
-        {% else %}
-        <i class="bi bi-broadcast" style="font-size:8rem;color:var(--primary);"></i>
-        {% endif %}
-      </div>
-    </div>
+    <div class="row g-5">
 
-    <!-- Details -->
-    <div class="col-lg-7">
-      {% if product.category %}<span class="text-primary small fw-semibold">{{ product.category.name }}</span>{% endif %}
-      <h1 class="fw-bold text-dark mt-1 mb-2">{{ product.name }}</h1>
-      <p class="text-secondary">{{ product.short_description }}</p>
+        <!-- Product Images -->
+        <div class="col-lg-5">
+            <div class="product-img-main">
 
-      <div class="d-flex align-items-center gap-3 mb-4">
-        <span class="badge-price">₹{{ product.price }}</span>
-        {% if product.original_price %}
-        <span class="price-original">₹{{ product.original_price }}</span>
-        <span class="badge-discount">{{ product.discount_percent }}% OFF</span>
-        {% endif %}
-      </div>
+                {% if product.slug == 'track-my-car-wireless-gps-tracker' %}
 
-      <!-- Stock -->
-      {% if product.stock > 0 %}
-      <p class="text-success mb-3"><i class="bi bi-check-circle-fill me-2"></i>In Stock</p>
-      {% else %}
-      <p class="text-danger mb-3"><i class="bi bi-x-circle-fill me-2"></i>Out of Stock</p>
-      {% endif %}
+                    {% include 'store/_wireless_carousel.html' %}
 
-      <!-- Features -->
-      {% if product.features.all %}
-      <div class="mb-4">
-        <h6 class="text-dark fw-bold mb-2">Key Features</h6>
-        {% for f in product.features.all %}
-        <div class="feature-item">
-          <i class="bi bi-check2-circle text-primary"></i>
-          <span class="text-secondary">{{ f.feature }}</span>
+                {% elif product.image or product.gallery_images.exists %}
+
+                    <div class="product-gallery">
+                        <div
+                            id="productImageCarousel"
+                            class="carousel slide"
+                            data-bs-interval="false"
+                        >
+                            <div class="carousel-inner">
+
+                                {% if product.image %}
+                                    <div class="carousel-item active">
+                                        <img
+                                            src="{{ product.image.url }}"
+                                            alt="{{ product.name }}"
+                                        >
+                                    </div>
+                                {% endif %}
+
+                                {% for gallery_image in product.gallery_images.all %}
+                                    <div class="carousel-item {% if not product.image and forloop.first %}active{% endif %}">
+                                        <img
+                                            src="{{ gallery_image.image.url }}"
+                                            alt="{{ product.name }}"
+                                        >
+                                    </div>
+                                {% endfor %}
+
+                            </div>
+
+                            <!-- Previous Button -->
+                            <button
+                                class="carousel-control-prev"
+                                type="button"
+                                data-bs-target="#productImageCarousel"
+                                data-bs-slide="prev"
+                                aria-label="Previous image"
+                            >
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+
+                            <!-- Next Button -->
+                            <button
+                                class="carousel-control-next"
+                                type="button"
+                                data-bs-target="#productImageCarousel"
+                                data-bs-slide="next"
+                                aria-label="Next image"
+                            >
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+
+                            <!-- Image Counter -->
+                            <div class="gallery-counter">
+                                <span class="gallery-current">1</span> /
+                                <span class="gallery-total"></span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                {% else %}
+
+                    <i
+                        class="bi bi-broadcast"
+                        style="font-size: 8rem; color: var(--primary)"
+                    ></i>
+
+                {% endif %}
+
+            </div>
         </div>
-        {% endfor %}
-      </div>
-      {% endif %}
 
-      <!-- Add to cart -->
-      {% if product.stock > 0 %}
-      <div class="d-flex gap-3 mb-4">
-        <a href="{% url 'cart:add_to_cart' product.id %}" class="btn btn-primary btn-lg flex-grow-1">
-          <i class="bi bi-cart-plus me-2"></i>Add to Cart
-        </a>
-      </div>
-      {% endif %}
 
-      <!-- Trust badges -->
-      <div class="row g-2">
-        <div class="col-4 trust-badge">
-          <i class="bi bi-truck text-primary d-block fs-5 mb-1"></i>
-          <small class="text-secondary">Free Delivery</small>
-        </div>
-        <div class="col-4 trust-badge">
-          <i class="bi bi-arrow-counterclockwise text-primary d-block fs-5 mb-1"></i>
-          <small class="text-secondary">7-Day Returns</small>
-        </div>
-        <div class="col-4 trust-badge">
-          <i class="bi bi-shield-check text-primary d-block fs-5 mb-1"></i>
-          <small class="text-secondary">1-Year Warranty</small>
-        </div>
-      </div>
-    </div>
-  </div>
+        <!-- Product Details -->
+        <div class="col-lg-7">
 
-  <!-- Description -->
-  <div class="mt-5 p-4" style="background:var(--dark-2);border:1px solid var(--dark-3);border-radius:16px;">
-    <h5 class="text-dark fw-bold mb-3">Product Description</h5>
-    <div class="text-secondary" style="line-height:1.8;">{{ product.description|linebreaks }}</div>
-  </div>
-
-  <!-- Related Products -->
-  {% if related_products %}
-  <div class="mt-5">
-    <h5 class="text-dark fw-bold mb-4">You Might Also Like</h5>
-    <div class="row g-4">
-      {% for rp in related_products %}
-      <div class="col-md-4">
-        <div class="related-card">
-          <a href="{% url 'store:product_detail' rp.slug %}">
-            {% if rp.image %}
-            <img src="{{ rp.image.url }}" class="related-img" alt="{{ rp.name }}">
-            {% else %}
-            <div class="related-placeholder"><i class="bi bi-broadcast"></i></div>
+            {% if product.category %}
+                <span class="text-primary small fw-semibold">
+                    {{ product.category.name }}
+                </span>
             {% endif %}
-          </a>
-          <div class="p-3">
-            <a href="{% url 'store:product_detail' rp.slug %}" class="text-dark fw-semibold">{{ rp.name }}</a>
-            <div class="text-primary fw-bold mt-1">₹{{ rp.price }}</div>
-          </div>
+
+            <h1 class="fw-bold text-dark mt-1 mb-2">
+                {{ product.name }}
+            </h1>
+
+            <p class="text-secondary">
+                {{ product.short_description }}
+            </p>
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+
+                <span class="badge-price">
+                    ₹{{ product.price }}
+                </span>
+
+                {% if product.original_price %}
+                    <span class="price-original">
+                        ₹{{ product.original_price }}
+                    </span>
+
+                    <span class="badge-discount">
+                        {{ product.discount_percent }}% OFF
+                    </span>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Stock -->
+            {% if product.stock > 0 %}
+
+                <p class="text-success mb-3">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    In Stock
+                </p>
+
+            {% else %}
+
+                <p class="text-danger mb-3">
+                    <i class="bi bi-x-circle-fill me-2"></i>
+                    Out of Stock
+                </p>
+
+            {% endif %}
+
+
+            <!-- Features -->
+            {% if product.features.all %}
+                <div class="mb-4">
+
+                    <h6 class="text-dark fw-bold mb-2">
+                        Key Features
+                    </h6>
+
+                    {% for f in product.features.all %}
+                        <div class="feature-item">
+                            <i class="bi bi-check2-circle text-primary"></i>
+                            <span class="text-secondary">
+                                {{ f.feature }}
+                            </span>
+                        </div>
+                    {% endfor %}
+
+                </div>
+            {% endif %}
+
+
+            <!-- Add to Cart -->
+            {% if product.stock > 0 %}
+                <div class="d-flex gap-3 mb-4">
+
+                    <a
+                        href="{% url 'cart:add_to_cart' product.id %}"
+                        class="btn btn-primary btn-lg flex-grow-1"
+                    >
+                        <i class="bi bi-cart-plus me-2"></i>
+                        Add to Cart
+                    </a>
+
+                </div>
+            {% endif %}
+
+
+            <!-- Trust Badges -->
+            <div class="row g-2">
+
+                <div class="col-4 trust-badge">
+                    <i class="bi bi-truck text-primary d-block fs-5 mb-1"></i>
+                    <small class="text-secondary">Free Delivery</small>
+                </div>
+
+                <div class="col-4 trust-badge">
+                    <i class="bi bi-arrow-counterclockwise text-primary d-block fs-5 mb-1"></i>
+                    <small class="text-secondary">7-Day Returns</small>
+                </div>
+
+                <div class="col-4 trust-badge">
+                    <i class="bi bi-shield-check text-primary d-block fs-5 mb-1"></i>
+                    <small class="text-secondary">1-Year Warranty</small>
+                </div>
+
+            </div>
+
         </div>
-      </div>
-      {% endfor %}
+
     </div>
-  </div>
-  {% endif %}
+
+
+    <!-- Product Description -->
+    <div
+        class="mt-5 p-4"
+        style="
+            background: var(--dark-2);
+            border: 1px solid var(--dark-3);
+            border-radius: 16px;
+        "
+    >
+
+        <h5 class="text-dark fw-bold mb-3">
+            Product Description
+        </h5>
+
+        <div class="text-secondary" style="line-height: 1.8">
+            {{ product.description|linebreaks }}
+        </div>
+
+    </div>
+
+
+    <!-- Related Products -->
+    {% if related_products %}
+
+        <div class="mt-5">
+
+            <h5 class="text-dark fw-bold mb-4">
+                You Might Also Like
+            </h5>
+
+            <div class="row g-4">
+
+                {% for rp in related_products %}
+
+                    <div class="col-md-4">
+
+                        <div class="related-card">
+
+                            <a href="{% url 'store:product_detail' rp.slug %}">
+
+                                {% if rp.image %}
+
+                                    <img
+                                        src="{{ rp.image.url }}"
+                                        class="related-img"
+                                        alt="{{ rp.name }}"
+                                    >
+
+                                {% else %}
+
+                                    <div class="related-placeholder">
+                                        <i class="bi bi-broadcast"></i>
+                                    </div>
+
+                                {% endif %}
+
+                            </a>
+
+                            <div class="p-3">
+
+                                <a
+                                    href="{% url 'store:product_detail' rp.slug %}"
+                                    class="text-dark fw-semibold"
+                                >
+                                    {{ rp.name }}
+                                </a>
+
+                                <div class="text-primary fw-bold mt-1">
+                                    ₹{{ rp.price }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
 
 </div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const carousel = document.getElementById('productImageCarousel');
+
+    if (!carousel) return;
+
+    const items = carousel.querySelectorAll('.carousel-item');
+    const previousButton = carousel.querySelector('.carousel-control-prev');
+    const nextButton = carousel.querySelector('.carousel-control-next');
+    const counter = carousel.querySelector('.gallery-counter');
+    const currentNumber = carousel.querySelector('.gallery-current');
+    const totalNumber = carousel.querySelector('.gallery-total');
+
+    const total = items.length;
+
+    if (totalNumber) {
+        totalNumber.textContent = total;
+    }
+
+    if (total <= 1) {
+        if (previousButton) previousButton.style.display = 'none';
+        if (nextButton) nextButton.style.display = 'none';
+        if (counter) counter.style.display = 'none';
+        return;
+    }
+
+    carousel.addEventListener('slid.bs.carousel', function (event) {
+        if (currentNumber) {
+            currentNumber.textContent = event.to + 1;
+        }
+    });
+
+});
+</script>
 {% endblock %}

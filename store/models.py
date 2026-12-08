@@ -52,3 +52,15 @@ class ProductFeature(models.Model):
 
     def __str__(self):
         return f'{self.product.name} — {self.feature}'
+
+
+class ProductImage(models.Model):
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name='gallery_images'
+    )
+    image = models.ImageField(upload_to='products/gallery/')
+
+    def __str__(self):
+        return f'{self.product.name} - Gallery Image'
